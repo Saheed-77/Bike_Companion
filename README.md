@@ -18,7 +18,8 @@ Mileage = distance between two reserve points ÷ **all** petrol added between th
 ## Features
 
 - **Fuel log** — reserve-point odometer, litres, price per litre, pump name. Auto mileage (km/L), cost/km, average over last 5 fills, mileage trend chart.
-- **Trips** — start/end odometer, dates, route. Fuel cost auto-estimated from your real average mileage (or enter actual), plus food/toll/stay/misc. Total cost and cost per km per trip.
+- **Trips** — start/end odometer, dates, route. **Per-trip mileage** computed from the reserve-to-reserve segments overlapping the trip's odometer range (weighted by km ridden in each segment), so a tour crossing multiple reserve points gets its true km/L. Fuel cost uses each segment's actual petrol price; portions not yet covered by a completed segment are estimated and finalise automatically after the next reserve. Expenses (food/toll/stay/misc) are shown separately from fuel, with total and cost/km.
+- **Stats tab** — month-by-month report: distance travelled (interpolated from all odometer readings), litres consumed, fuel cost, that month's mileage, service charges, trip spend and cost/km. Includes monthly spend bar chart, year summary, petrol price trend, touring vs overall mileage comparison, and CSV export of the report.
 - **Service history** — engine oil, tires (front/rear), general service, air filter, spark plug, brakes, chain, battery, etc. with odometer, cost, workshop and notes.
 - **Reminders** — every rule is "X km and/or Y months after the last logged service of that type". Sensible Bullet defaults preloaded (oil 3,000 km/6 mo, rear tire 15,000 km, spark plug 10,000 km...), all editable, custom reminders supported. Overdue/due-soon alerts on the home screen.
 - **Document expiry** — insurance, PUC, RC etc. with 30-day advance alerts.

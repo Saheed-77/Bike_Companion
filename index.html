@@ -128,6 +128,7 @@ hr.sp{border:none;border-top:1px solid var(--line-soft);margin:16px 0}
   <section id="view-home" class="active"></section>
   <section id="view-fuel"></section>
   <section id="view-trips"></section>
+  <section id="view-stats"></section>
   <section id="view-service"></section>
   <section id="view-more"></section>
 </main>
@@ -136,7 +137,7 @@ hr.sp{border:none;border-top:1px solid var(--line-soft);margin:16px 0}
   <button data-tab="home" class="active" aria-label="Home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span>Home</span></button>
   <button data-tab="fuel" aria-label="Fuel log"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg><span>Fuel</span></button>
   <button data-tab="trips" aria-label="Trips"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg><span>Trips</span></button>
-  <button data-tab="service" aria-label="Service history"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span>Service</span></button>
+  <button data-tab="stats" aria-label="Monthly stats"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg><span>Stats</span></button>
   <button data-tab="more" aria-label="More options"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></svg><span>More</span></button>
 </nav>
 
@@ -183,13 +184,16 @@ const IC={
  map:'<polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/>',
  wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
  alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
- plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>'
+ plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+ chart:'<line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/>',
+ download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>'
 };
 const ic=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 const cur=()=>S.settings.currency||'₹';
 const money=n=>cur()+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:0});
 const money2=n=>cur()+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
 const fmtD=d=>d?new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'—';
+const dT=s=>{const p=String(s).split('-');return p.length===3?new Date(+p[0],+p[1]-1,+p[2]).getTime():new Date(s).getTime();};
 const today=()=>new Date().toISOString().slice(0,10);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200);}
 function odoDiff(a,b){ // distance from odo a -> b handling rollover
@@ -270,8 +274,11 @@ function reminderStatus(){
 }
 
 /* ============ Views ============ */
+let CURRENT_TAB='home';
 function switchTab(tab){
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  CURRENT_TAB=tab;
+  const navTab=tab==='service'?'more':tab; // service lives under More now
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===navTab));
   document.querySelectorAll('main section').forEach(s=>s.classList.toggle('active',s.id==='view-'+tab));
   render(tab);
   window.scrollTo(0,0);
@@ -285,10 +292,11 @@ function render(tab){
   if(tab==='home')renderHome();
   if(tab==='fuel')renderFuel();
   if(tab==='trips')renderTrips();
+  if(tab==='stats')renderStats();
   if(tab==='service')renderService();
   if(tab==='more')renderMore();
 }
-function renderAll(){const t=document.querySelector('nav button.active').dataset.tab;render(t);}
+function renderAll(){render(CURRENT_TAB);} // always re-render the tab actually on screen (fixes stale views, e.g. Service under More)
 
 function renderHome(){
   const segs=fuelSegments();
@@ -443,11 +451,13 @@ function renderTrips(){
       <div class="stat"><div class="v">${money(cost)}</div><div class="l">Total trip spend</div></div></div>`;
   }else h+=`<div class="empty">${ic('map',30)}No trips yet.<br>Log your next ride to a tourist spot — start & end odometer, and expenses.</div>`;
   list.forEach(t=>{
-    const d=tripDist(t),c=tripCost(t);
+    const d=tripDist(t),c=tripCost(t),tf=c.tf;
     h+=`<div class="card">
-      <div class="row1"><span class="title">${esc(t.name)}</span><span class="badge plain">${d?d.toLocaleString('en-IN')+' km':'ongoing'}</span></div>
-      <div class="sub">${fmtD(t.startDate)}${t.endDate&&t.endDate!==t.startDate?' → '+fmtD(t.endDate):''}${t.place?' · '+esc(t.place):''}
-      <br>Fuel ~${money(c.fuel)}${avg?'':' (log fills for accuracy)'} · Other ${money(c.other)} · <b style="color:var(--text)">Total ${money(c.total)}</b>${d?' · '+money2(c.total/d)+'/km':''}
+      <div class="row1"><span class="title">${esc(t.name)}</span>
+      ${tf&&tf.kmpl?`<span class="badge ${tf.exact?'good':'warn'}">${tf.kmpl.toFixed(1)} km/L${tf.exact?'':' est.'}</span>`:`<span class="badge plain">${d?d.toLocaleString('en-IN')+' km':'ongoing'}</span>`}</div>
+      <div class="sub">${fmtD(t.startDate)}${t.endDate&&t.endDate!==t.startDate?' → '+fmtD(t.endDate):''}${t.place?' · '+esc(t.place):''}${d?' · '+d.toLocaleString('en-IN')+' km':''}
+      ${tf?`<br>Fuel burned ${tf.litres.toFixed(1)} L · ${money(c.fuel)}${c.manual?' (your override)':tf.exact?(tf.used>1?` · across ${tf.used} reserve segments`:''):' (est. — final after next reserve)'}`:''}
+      <br>Expenses ${money(c.other)} · <b>Total ${money(c.total)}</b>${d?' · '+money2(c.total/d)+'/km':''}
       ${t.notes?'<br>'+esc(t.notes):''}</div>
       <div class="mini-actions"><button onclick="tripForm('${t.id}')">Edit</button><button onclick="delItem('trips','${t.id}')">Delete</button></div>
     </div>`;
@@ -455,12 +465,37 @@ function renderTrips(){
   $('#view-trips').innerHTML=h;
 }
 function tripDist(t){return t.endOdo&&t.startOdo?odoDiff(t.startOdo,t.endOdo):0;}
-function tripCost(t){
+/* Trip fuel & mileage via overlap-weighted fuel segments:
+   for each reserve-to-reserve segment overlapping the trip's odometer range,
+   fuel used = overlapping km / that segment's km/L (cost via that segment's cost/km).
+   Any part of the trip not covered by a completed segment yet is estimated with the
+   average mileage and marked as estimate — it becomes exact once the next reserve is logged. */
+function ovl(a0,a1,b0,b1){return Math.max(0,Math.min(a1,b1)-Math.max(a0,b0));}
+function tripFuel(t){
   const d=tripDist(t);
-  const avg=avgMileage();
-  const fuel=t.fuelCost>0?t.fuelCost:(d&&avg?(d/avg)*(S.settings.petrolPrice||0):0);
+  if(!d)return null;
+  const M=Math.pow(10,S.settings.odoDigits||5);
+  const t0=t.startOdo,t1=t.startOdo+d;
+  let litres=0,cost=0,covered=0,used=0;
+  for(const g of fuelSegments()){
+    const g0=g.from.odo,g1=g.from.odo+g.dist;
+    const o=Math.max(ovl(t0,t1,g0,g1),ovl(t0,t1,g0+M,g1+M),ovl(t0,t1,g0-M,g1-M));
+    if(o>0){litres+=o/g.kmpl;cost+=o*g.costPerKm;covered+=o;used++;}
+  }
+  const rest=d-covered;
+  const exact=rest<=0.5;
+  if(!exact){
+    const avg=avgMileage();
+    if(avg){litres+=rest/avg;cost+=(rest/avg)*(S.settings.petrolPrice||0);}
+    else if(covered<=0)return null;
+  }
+  return {litres,cost,exact,used,kmpl:litres>0?d/litres:null};
+}
+function tripCost(t){
+  const tf=tripFuel(t);
+  const fuel=t.fuelCost>0?t.fuelCost:(tf?tf.cost:0);
   const other=(t.food||0)+(t.toll||0)+(t.stay||0)+(t.misc||0);
-  return {fuel:Math.round(fuel),other,total:Math.round(fuel)+other};
+  return {fuel:Math.round(fuel),other,total:Math.round(fuel)+other,tf,manual:t.fuelCost>0};
 }
 function tripForm(id){
   const t=id?S.trips.find(x=>x.id===id):null;
@@ -469,9 +504,10 @@ function tripForm(id){
     <label>Place / route (optional)</label><input id="t_place" value="${t?esc(t.place||''):''}" placeholder="e.g. Home → Ooty → Home">
     <div class="frow"><div><label>Start date</label><input type="date" id="t_sd" value="${t?t.startDate:today()}"></div>
     <div><label>End date</label><input type="date" id="t_ed" value="${t?(t.endDate||''):''}"></div></div>
-    <div class="frow"><div><label>Start odometer</label><input type="number" inputmode="numeric" id="t_so" value="${t?t.startOdo:''}"></div>
+    <div class="frow"><div><label>Start odometer</label><input type="number" inputmode="numeric" id="t_so" value="${t?t.startOdo:(currentOdo()||'')}"></div>
     <div><label>End odometer</label><input type="number" inputmode="numeric" id="t_eo" value="${t?(t.endOdo||''):''}" placeholder="fill after return"></div></div>
-    <label>Actual fuel cost (${cur()}, optional — else estimated from mileage)</label><input type="number" inputmode="numeric" id="t_fc" value="${t&&t.fuelCost?t.fuelCost:''}">
+    <label>Fuel cost override (${cur()}, optional)</label><input type="number" inputmode="numeric" id="t_fc" value="${t&&t.fuelCost?t.fuelCost:''}">
+    <div class="hint">Leave empty (recommended) — the app calculates the fuel the trip actually <b>burned</b> from your reserve-to-reserve mileage. Note: petrol you pay for during a tour isn't the same as petrol the tour consumed (a full tank on the last day is mostly for the weeks after).</div>
     <div class="frow"><div><label>Food (${cur()})</label><input type="number" inputmode="numeric" id="t_food" value="${t&&t.food?t.food:''}"></div>
     <div><label>Toll/parking (${cur()})</label><input type="number" inputmode="numeric" id="t_toll" value="${t&&t.toll?t.toll:''}"></div></div>
     <div class="frow"><div><label>Stay (${cur()})</label><input type="number" inputmode="numeric" id="t_stay" value="${t&&t.stay?t.stay:''}"></div>
@@ -489,6 +525,144 @@ function tripForm(id){
     if(t)Object.assign(t,rec);else S.trips.push(rec);
     save();renderAll();toast('Trip saved');
   });
+}
+
+/* ============ Stats (monthly analysis) ============ */
+function odoTimeline(){
+  const pts=[];
+  S.fuel.forEach(f=>{if(f.odo&&f.date)pts.push({date:f.date,odo:f.odo})});
+  S.trips.forEach(t=>{if(t.startOdo&&t.startDate)pts.push({date:t.startDate,odo:t.startOdo});if(t.endOdo)pts.push({date:t.endDate||t.startDate,odo:t.endOdo});});
+  S.service.forEach(s=>{if(s.odo&&s.date)pts.push({date:s.date,odo:s.odo})});
+  pts.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.odo-b.odo);
+  const M=Math.pow(10,S.settings.odoDigits||5);
+  let cum=0,prev=null;const out=[];
+  for(const p of pts){
+    let o=p.odo+cum;
+    if(prev!==null&&o<prev){if(prev-o>M/2){cum+=M;o=p.odo+cum;}else o=prev;}
+    out.push({t:dT(p.date),odo:o});
+    prev=o;
+  }
+  return out;
+}
+function odoAt(tl,time){
+  if(!tl.length)return 0;
+  if(time<=tl[0].t)return tl[0].odo;
+  if(time>=tl[tl.length-1].t)return tl[tl.length-1].odo;
+  for(let i=1;i<tl.length;i++){
+    if(time<=tl[i].t){
+      const a=tl[i-1],b=tl[i];
+      return b.t===a.t?b.odo:a.odo+(b.odo-a.odo)*(time-a.t)/(b.t-a.t);
+    }
+  }
+  return tl[tl.length-1].odo;
+}
+function monthlyStats(){
+  const tl=odoTimeline();
+  if(!tl.length)return [];
+  const first=new Date(tl[0].t),now=new Date();
+  const months=[];
+  let y=first.getFullYear(),m=first.getMonth(),guard=0;
+  while((y<now.getFullYear()||(y===now.getFullYear()&&m<=now.getMonth()))&&guard++<240){
+    const start=new Date(y,m,1).getTime(),end=new Date(y,m+1,1).getTime();
+    const dist=Math.max(0,Math.round(odoAt(tl,end)-odoAt(tl,start)));
+    let litres=0,fcost=0,scost=0,tspend=0;
+    S.fuel.forEach(f=>{const t=dT(f.date);if(t>=start&&t<end){litres+=f.litres||0;fcost+=(f.litres||0)*(f.pricePerL||0);}});
+    S.service.forEach(s=>{const t=dT(s.date);if(t>=start&&t<end)scost+=s.cost||0;});
+    S.trips.forEach(tr=>{const t=dT(tr.startDate);if(t>=start&&t<end)tspend+=tripCost(tr).total;});
+    months.push({y,m,dist,litres,fuelCost:Math.round(fcost),svcCost:scost,tripSpend:tspend,kmpl:litres>0?dist/litres:null});
+    m++;if(m>11){m=0;y++;}
+  }
+  return months;
+}
+const monLabel=(y,m)=>new Date(y,m,1).toLocaleDateString('en-IN',{month:'short',year:'2-digit'});
+function statsBarChart(ms){
+  const pts=ms.slice(-12);
+  if(pts.length<2)return '';
+  const W=560,H=170,P=28;
+  const vals=pts.map(x=>x.fuelCost+x.svcCost);
+  const max=Math.max(...vals,1);
+  const bw=(W-2*P)/pts.length;
+  const bars=pts.map((x,i)=>{
+    const v=vals[i],bh=Math.max(v>0?3:0,(H-2*P-16)*v/max);
+    const bx=P+i*bw+bw*0.18,by=H-P-bh;
+    return `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${(bw*0.64).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="#f5a623" opacity="${(0.45+0.55*v/max).toFixed(2)}"/>
+    <text x="${(P+i*bw+bw/2).toFixed(1)}" y="${H-P+13}" text-anchor="middle" font-size="9" fill="#5d6b7a">${monLabel(x.y,x.m).split(' ')[0]}</text>
+    ${v?`<text x="${(P+i*bw+bw/2).toFixed(1)}" y="${(by-4).toFixed(1)}" text-anchor="middle" font-size="9" fill="#97a6b6">${v>=1000?(v/1000).toFixed(1)+'k':v}</text>`:''}`;
+  }).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Monthly spend (fuel + service) bar chart">${bars}</svg>`;
+}
+function priceTrendChart(){
+  const fills=[...S.fuel].filter(f=>f.litres>0&&f.pricePerL>0).sort((a,b)=>a.date<b.date?-1:1).slice(-15);
+  if(fills.length<2)return '';
+  const W=560,H=150,P=30;
+  const vals=fills.map(f=>f.pricePerL);
+  const min=Math.min(...vals)*0.99,max=Math.max(...vals)*1.01;
+  const x=i=>P+i*(W-2*P)/(fills.length-1);
+  const y=v=>H-P-(v-min)*(H-2*P)/(max-min||1);
+  const path=fills.map((f,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(f.pricePerL).toFixed(1)).join(' ');
+  const dots=fills.map((f,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(f.pricePerL).toFixed(1)}" r="3" fill="#3ddc97" stroke="#141a21" stroke-width="1.5"/>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Petrol price per litre trend">
+    <path d="${path}" fill="none" stroke="#3ddc97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>${dots}
+    <text x="${P}" y="${H-8}" font-size="10" fill="#5d6b7a">${fmtD(fills[0].date)} · ${money2(vals[0])}</text>
+    <text x="${W-P}" y="${H-8}" font-size="10" fill="#5d6b7a" text-anchor="end">${fmtD(fills[fills.length-1].date)} · ${money2(vals[vals.length-1])}</text>
+  </svg>`;
+}
+function renderStats(){
+  const ms=monthlyStats();
+  if(!ms.length){
+    $('#view-stats').innerHTML=`<div class="empty">${ic('chart',30)}No data yet.<br>Log fuel, trips and services — your monthly analysis will build itself.</div>`;
+    return;
+  }
+  let h=`<h2>Monthly spend (fuel + service)</h2><div class="chart-card">${statsBarChart(ms)||'<div class="empty" style="border:none">Need at least 2 months of data.</div>'}</div>`;
+  // touring vs daily
+  let tKm=0,tL=0;
+  S.trips.forEach(t=>{const tf=tripFuel(t);if(tf&&tf.exact&&tf.litres>0){tKm+=tripDist(t);tL+=tf.litres;}});
+  const tourKmpl=tL>0?tKm/tL:null;
+  const overall=avgMileage(1e9);
+  if(tourKmpl&&overall){
+    h+=`<h2>Touring vs overall</h2><div class="grid2">
+      <div class="stat"><div class="v">${tourKmpl.toFixed(1)}<small> km/L</small></div><div class="l">On tour trips (${tKm.toLocaleString('en-IN')} km)</div></div>
+      <div class="stat"><div class="v">${overall.toFixed(1)}<small> km/L</small></div><div class="l">Overall average</div></div>
+    </div>`;
+  }
+  // year summary
+  const yr=new Date().getFullYear();
+  const yms=ms.filter(x=>x.y===yr);
+  if(yms.length){
+    const yd=yms.reduce((a,x)=>a+x.dist,0),yl=yms.reduce((a,x)=>a+x.litres,0),
+      yf=yms.reduce((a,x)=>a+x.fuelCost,0),ys=yms.reduce((a,x)=>a+x.svcCost,0);
+    h+=`<h2>${yr} so far</h2><div class="grid2">
+      <div class="stat"><div class="v">${yd.toLocaleString('en-IN')}<small> km</small></div><div class="l">Distance</div></div>
+      <div class="stat"><div class="v">${yl.toFixed(0)}<small> L</small></div><div class="l">Petrol${yl>0?' · '+(yd/yl).toFixed(1)+' km/L':''}</div></div>
+      <div class="stat"><div class="v">${money(yf)}</div><div class="l">Fuel cost</div></div>
+      <div class="stat"><div class="v">${money(ys)}</div><div class="l">Service cost</div></div>
+    </div>`;
+  }
+  // month cards, newest first
+  h+=`<h2>Month by month</h2>`;
+  [...ms].reverse().slice(0,12).forEach(x=>{
+    const total=x.fuelCost+x.svcCost;
+    h+=`<div class="card">
+      <div class="row1"><span class="title">${monLabel(x.y,x.m)}</span>
+      ${x.kmpl?`<span class="badge good">${x.kmpl.toFixed(1)} km/L</span>`:`<span class="badge plain">—</span>`}</div>
+      <div class="sub">${x.dist.toLocaleString('en-IN')} km · ${x.litres.toFixed(1)} L · fuel ${money(x.fuelCost)} · service ${money(x.svcCost)}
+      <br><b>Total ${money(total)}</b>${x.dist?' · '+money2(total/x.dist)+'/km':''}${x.tripSpend?' · trips '+money(x.tripSpend):''}</div>
+    </div>`;
+  });
+  const pt=priceTrendChart();
+  if(pt)h+=`<h2>Petrol price trend</h2><div class="chart-card">${pt}</div>`;
+  h+=`<button class="btn ghost" style="margin-top:16px" onclick="exportMonthlyCSV()">${ic('download')} Export monthly report (CSV)</button>`;
+  $('#view-stats').innerHTML=h;
+}
+function exportMonthlyCSV(){
+  const ms=monthlyStats();
+  const rows=[['Month','Distance (km)','Petrol (L)','Mileage (km/L)','Fuel cost','Service cost','Trip spend','Total','Cost/km']];
+  ms.forEach(x=>{
+    const total=x.fuelCost+x.svcCost;
+    rows.push([monLabel(x.y,x.m),x.dist,x.litres.toFixed(2),x.kmpl?x.kmpl.toFixed(2):'',x.fuelCost,x.svcCost,x.tripSpend,total,x.dist?(total/x.dist).toFixed(2):'']);
+  });
+  const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  download('bullet-monthly-report-'+today()+'.csv',csv,'text/csv');toast('Monthly report downloaded');
 }
 
 /* ============ Service ============ */
@@ -532,7 +706,8 @@ function serviceForm(id){
 
 /* ============ More: reminders, docs, settings, backup ============ */
 function renderMore(){
-  let h=`<h2>Maintenance reminders</h2><div class="hint" style="margin-bottom:10px">Reminders are due X km / Y months after the last logged service of that type.</div>`;
+  let h=`<button class="btn ghost" onclick="switchTab('service')">${ic('wrench')} Service history & records</button>
+  <h2>Maintenance reminders</h2><div class="hint" style="margin-bottom:10px">Reminders are due X km / Y months after the last logged service of that type.</div>`;
   reminderStatus().filter(x=>x.r).forEach(x=>{
     const b=x.st==='overdue'?'bad':x.st==='soon'?'warn':'good';
     const txt=x.st==='overdue'?'OVERDUE':x.st==='soon'?'DUE SOON':'OK';
@@ -664,7 +839,7 @@ function openSheet(title,body,onSave){
 function trySave(){if(sheetSave&&sheetSave()===false)return;closeSheet();}
 function closeSheet(){$('#sheetWrap').classList.remove('open');$('#sheet').innerHTML='';sheetSave=null;}
 
-/* ============ Init (v2 redesign) ============ */
+/* ============ Init (v3) ============ */
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 render('home');
 </script>
