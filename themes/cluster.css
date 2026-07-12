@@ -1,0 +1,23 @@
+/* Theme: RE Cluster — matched to the Bullet 350 instrument pod reference image:
+   brushed black metal, chrome bezels, white dial markings, orange needle,
+   gold dial ring, pale-green LCD odometer panel, telltale colors. */
+:root{
+  --bg:#111113; --surface:#1a1a1d; --surface-2:#232327; --surface-3:#2d2d33;
+  --line:#3a3a41; --line-soft:#2a2a30;
+  --text:#f2f2f4; --muted:#a9a9b0; --faint:#6e6e76;
+  --accent:#ff6a00; --accent-hi:#ff8c33; --accent-deep:#cc4d00; --on-accent:#1a0d00;
+  --good:#35d05f; --warn:#ffb020; --bad:#ff3b30;
+  --badge-good-bg:rgba(53,208,95,.13); --badge-warn-bg:rgba(255,176,32,.13); --badge-bad-bg:rgba(255,59,48,.14);
+  --r-sm:10px; --r-md:16px; --r-lg:22px;
+  --shadow-1:0 1px 3px rgba(0,0,0,.5);
+  --shadow-2:0 10px 26px -12px rgba(0,0,0,.7);
+  --dur:200ms; --ease:cubic-bezier(.2,.8,.3,1);
+  --font-display:"Barlow Condensed",Inter,system-ui,sans-serif;
+  --header-bg:rgba(17,17,19,.88); --nav-bg:rgba(22,22,25,.94);
+  --scrim:rgba(0,0,0,.65);
+  --focus-ring:rgba(255,106,0,.2);
+  --btn-glow:0 10px 24px -12px rgba(255,106,0,.5);
+  --gauge-track:#3a3a41; --gauge-tick:#e9e9ee; --gauge-needle:#ff6a00;
+  --dial-ring:#b3925a;
+  --lcd-bg:#cfd8c3; --lcd-text:#222a1e; --lcd-line:#9aa68d;
+}

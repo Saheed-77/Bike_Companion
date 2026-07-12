@@ -57,11 +57,28 @@ Every record already carries `id` and `updatedAt`, so sync is drop-in later:
 - Push notifications for reminders (needs backend)
 - Share trip summary card (image) to WhatsApp
 
+## Themes
+
+The UI is fully token-driven. Switch themes in **More → Appearance**:
+
+- **Classic Dark** — amber on dark (the original)
+- **RE Cluster** — matched to the Bullet 350 instrument pod: brushed black metal, white dial markings, orange needle, gold dial ring, pale-green LCD odometer panel
+
+**Home layout** (More → Home layout) is independent of the color theme:
+
+- **Instrument cluster** — analog mileage dial with gold ring and needle, LCD odometer window with a virtual fuel bar (litres above reserve, estimated from your fills and average mileage), and telltale warning lights (green N = nothing due; wrench/document icons light up when maintenance or paperwork needs attention)
+- **Simple cards** — compact 2×2 stat grid
+
+**Adding a theme = adding one CSS file.** Copy `themes/classic.css`, change the token values (colors, shadows, gauge colors), save as `themes/yourtheme.css`, and register it in the `THEMES` array at the top of `js/app.js` (id, name, three preview dots). No other code changes — all components, charts and the home gauge read colors from tokens.
+
 ## Files
 
 | File | Purpose |
 |---|---|
-| `index.html` | The entire app (UI + logic) |
+| `index.html` | Markup shell only |
+| `css/base.css` | Structural styles (theme-agnostic, token-driven) |
+| `themes/classic.css`, `themes/cluster.css` | Theme palettes (tokens only) |
+| `js/app.js` | All application logic |
 | `manifest.json` | PWA install metadata |
 | `sw.js` | Service worker (offline caching) |
 | `icon-192.png`, `icon-512.png` | App icons |

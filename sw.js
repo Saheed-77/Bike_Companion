@@ -1,5 +1,9 @@
-const CACHE = 'bullet-companion-v2';
-const ASSETS = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE = 'bullet-companion-v5';
+const ASSETS = [
+  './', './index.html', './manifest.json',
+  './css/base.css', './themes/classic.css', './themes/cluster.css',
+  './js/app.js', './icon-192.png', './icon-512.png'
+];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
