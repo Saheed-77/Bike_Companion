@@ -1,4 +1,4 @@
-const CACHE = 'bullet-companion-v5';
+const CACHE = 'bullet-companion-v9';
 const ASSETS = [
   './', './index.html', './manifest.json',
   './css/base.css', './themes/classic.css', './themes/cluster.css',
@@ -15,13 +15,18 @@ self.addEventListener('activate', e => {
 });
 // Network-first, fall back to cache (works fully offline after first load)
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  const req = e.request;
+  if (req.method !== 'GET' || !req.url.startsWith('http')) return; // skip chrome-extension: etc.
   e.respondWith(
-    fetch(e.request).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy));
+    fetch(req).then(res => {
+      // only cache good responses — never let a 404/500 overwrite a working cached copy
+      if (res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+      }
       return res;
-    }).catch(() => caches.match(e.request, { ignoreSearch: true })
-      .then(r => r || caches.match('./index.html')))
+    }).catch(() => caches.match(req, { ignoreSearch: true })
+      // app shell fallback only for page navigations, not for images/scripts
+      .then(r => r || (req.mode === 'navigate' ? caches.match('./index.html') : Response.error())))
   );
 });
